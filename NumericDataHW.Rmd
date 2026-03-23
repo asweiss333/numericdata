@@ -1,0 +1,59 @@
+---
+title: "Homework 8"
+author: "Anna Weiss"
+date: "3/23/2026"
+output: html_document
+    
+---
+
+```{r setup, include=FALSE, warning=FALSE, message=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyr)
+library(tidyverse)
+library(dplyr)
+library(Lock5Data)
+```
+
+```{r}
+BMI_StudentSurvey <- StudentSurvey %>%
+  mutate(BMI= round((700 * (Weight/Height^2)/0.1) *0.1)) 
+
+BMI_StudentSurvey %>%
+  summarize(Sex, Weight, Height, BMI) %>%
+  head(n=6) %>%
+  knitr::kable()
+```
+[Question 1]
+
+```{r}
+BMI_StudentSurvey %>% 
+  mutate(label = cut(BMI, c(-Inf, 18.5, 24.9, 29.9, Inf), c("Underweight", "Healthy Weight", "Over Weight", "Obese"))) %>%
+  head(n=6) %>%
+  knitr::kable()
+```
+[Question 2]
+```{r}
+BMI_StudentSurvey %>% 
+  group_by(Sex) %>%
+  summarize(BMI_Highest = max(BMI, na.rm = TRUE), BMI_Lowest = min (BMI, na.rm = TRUE)) %>%
+  knitr::kable()
+```
+[Question 3]
+```{r}
+StudentSurvey %>%
+  mutate(HigherSAT_Score = pmax(VerbalSAT, MathSAT, na.rm = TRUE), .keep = "used") %>%
+  head(n=6) %>%
+  knitr::kable()
+```
+[Question 4]
+```{r}
+StudentSurvey %>%
+  mutate(SAT_z_score = (SAT - mean(SAT))/sd(SAT), .keep = "used") %>%
+  head(n=6) %>%
+  knitr::kable()
+```
+[Question 5]
+
+
+
+
